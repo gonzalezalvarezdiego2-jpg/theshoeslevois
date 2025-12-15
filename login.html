@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - The Shoes Levois</title>
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: Arial;
+        }
+        .container {
+            width: 90%;
+            max-width: 400px;
+            margin: 50px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 12px rgba(0,0,0,0.2);
+        }
+        h2 { text-align: center; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; font-weight: bold; }
+        input {
+            width: 100%; padding: 10px; border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .btn {
+            background-color: #e67e22;
+            width: 100%;
+            padding: 12px;
+            border-radius: 5px;
+            border: none;
+            color: white;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+        .msg {
+            display: none;
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        .error { background: #f8d7da; color: #721c24; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Iniciar Sesión</h2>
+
+        <div id="msg" class="msg"></div>
+
+        <form id="loginForm">
+            <div class="form-group">
+                <label>Teléfono:</label>
+                <input type="text" id="telefono" required>
+            </div>
+
+            <div class="form-group">
+                <label>Código Postal:</label>
+                <input type="text" id="cp" required>
+            </div>
+
+            <button class="btn" type="submit">Entrar</button>
+        </form>
+    </div>
+
+<script>
+    const API_URL = window.location.origin + '/api/clientes/login-alt';
+
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const telefono = document.getElementById("telefono").value;
+        const cp = document.getElementById("cp").value;
+
+        const msg = document.getElementById("msg");
+
+        try {
+            const res = await fetch(API, {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({ telefono, cp })
+            });
+
+            const data = await res.json();
+
+            if (res.ok) {
+                localStorage.setItem("cliente", JSON.stringify(data));
+                window.location.href = "panel.html";
+            } else {
+                msg.textContent = data.error;
+                msg.className = "msg error";
+                msg.style.display = "block";
+            }
+
+        } catch (error) {
+            msg.textContent = "Error conectando con el servidor";
+            msg.className = "msg error";
+            msg.style.display = "block";
+        }
+    });
+</script>
+
+</body>
+</html>

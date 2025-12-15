@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Registro de Cliente - The Shoes Levois</title>
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            width: 90%;
+            max-width: 450px;
+            margin: 40px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+        }
+
+        .btn {
+            background-color: #e67e22;
+            padding: 12px;
+            width: 100%;
+            border-radius: 6px;
+            cursor: pointer;
+            color: white;
+            font-weight: bold;
+            border: none;
+        }
+
+        .btn:hover {
+            background-color: #d35400;
+        }
+
+        #msg {
+            margin-top: 15px;
+            display: none;
+            padding: 10px;
+            border-radius: 6px;
+        }
+
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Registro de Cliente</h2>
+
+        <div id="msg"></div>
+
+        <form id="registroForm">
+            <div class="form-group">
+                <label>Nombre:</label>
+                <input type="text" id="nombre" required />
+            </div>
+
+            <div class="form-group">
+                <label>Apellidos:</label>
+                <input type="text" id="apellidos" required />
+            </div>
+
+            <div class="form-group">
+                <label>Código Postal:</label>
+                <input type="text" id="cp" required />
+            </div>
+
+            <div class="form-group">
+                <label>Teléfono:</label>
+                <input type="text" id="telefono" required />
+            </div>
+
+            <div class="form-group">
+                <label>Dirección:</label>
+                <input type="text" id="direccion" required />
+            </div>
+
+            <button class="btn" type="submit">Registrar Cliente</button>
+
+        </form>
+    </div>
+
+    <script>
+        const API_URL = window.location.origin + '/api/clientes/login-alt';; // Cambiar a Render si lo subes
+
+        const form = document.getElementById("registroForm");
+        const msg = document.getElementById("msg");
+        form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        // Limpiar el teléfono antes de enviar
+        const telefonoInput = document.getElementById("telefono").value;
+        const telefonoLimpio = telefonoInput.replace(/\D/g, '');
+
+    const data = {
+        nombre: document.getElementById("nombre").value,
+        apellidos: document.getElementById("apellidos").value,
+        cp: document.getElementById("cp").value,
+        telefono: telefonoLimpio, // Enviar teléfono limpio
+        direccion: document.getElementById("direccion").value.trim()
+    };
+
+
+});
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const data = {
+                nombre: document.getElementById("nombre").value,
+                apellidos: document.getElementById("apellidos").value,
+                cp: document.getElementById("cp").value,
+                telefono: document.getElementById("telefono").value,
+                direccion: document.getElementById("direccion").value
+            };
+
+            try {
+                const res = await fetch(API_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(data)
+                });
+
+                if (res.ok) {
+                    msg.textContent = "Cliente registrado correctamente";
+                    msg.className = "success";
+                    msg.style.display = "block";
+                    form.reset();
+                } else {
+                    msg.textContent = "Error al registrar cliente";
+                    msg.className = "error";
+                    msg.style.display = "block";
+                }
+            } catch (error) {
+                msg.textContent = "Error de conexión con el servidor";
+                msg.className = "error";
+                msg.style.display = "block";
+            }
+        });
+        
+    </script>
+
+</body>
+</html>

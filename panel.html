@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel del Cliente</title>
+
+    <style>
+        body { font-family: Arial; background: #f8f9fa; }
+        .container {
+            width: 90%;
+            max-width: 800px;
+            margin: 30px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        h2, h3 { text-align: center; }
+        .cliente-info, .historial {
+            margin-top: 20px;
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 10px;
+        }
+        .btn {
+            background: #e67e22;
+            padding: 12px;
+            border-radius: 6px;
+            color: white;
+            cursor: pointer;
+            text-align: center;
+            margin-top: 15px;
+        }
+        table {
+            width: 100%; border-collapse: collapse; margin-top: 15px;
+        }
+        table th, table td {
+            padding: 10px; border: 1px solid #ddd;
+        }
+    </style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Panel del Cliente</h2>
+
+    <div id="clienteInfo" class="cliente-info"></div>
+
+    <h3>Historial de Compras</h3>
+    <div id="historial"></div>
+
+    <div class="btn" onclick="logout()">Cerrar Sesión</div>
+
+</div>
+
+<script>
+    // ⛔ EVITA LA PÁGINA EN BLANCO
+window.location.href = "login-alt.html";
+    const cliente = JSON.parse(localStorage.getItem("cliente"));
+
+    // Mostrar datos del cliente
+    document.getElementById("clienteInfo").innerHTML =
+        `<b>Nombre:</b> ${cliente.nombre} ${cliente.apellidos}<br>
+         <b>Teléfono:</b> ${cliente.telefono}<br>
+         <b>Dirección:</b> ${cliente.direccion}<br>
+         <b>CP:</b> ${cliente.cp}`;
+
+    async function cargarHistorial() {
+        try {
+             const API_URL = window.location.origin + '/api';
+        const res = await fetch(`${API_URL}/historial/${cliente._id}`);
+
+            if (!data || data.length === 0) {
+                document.getElementById("historial").innerHTML =
+                    "<p>No hay compras registradas.</p>";
+                return;
+            }
+
+            let html = `
+            <table>
+                <tr>
+                    <th>Producto</th>
+                    <th>Precio</th>
+                    <th>Fecha</th>
+                </tr>
+            `;
+
+            data.forEach(h => {
+                html += `
+                <tr>
+                    <td>${h.nombreProducto}</td>
+                    <td>$${h.precio}</td>
+                    <td>${new Date(h.fecha).toLocaleString()}</td>
+                </tr>`;
+            });
+
+            html += "</table>";
+
+            document.getElementById("historial").innerHTML = html;
+
+        } catch (error) {
+            document.getElementById("historial").innerHTML =
+                "<p style='color:red;'>Error cargando historial.</p>";
+        }
+    }
+
+    cargarHistorial();
+
+    function logout() {
+        localStorage.removeItem("cliente");
+        window.location.href = "login-alt.html";
+    }
+</script>
+
+</body>
+</html>

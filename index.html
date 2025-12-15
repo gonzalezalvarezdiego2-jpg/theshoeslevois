@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Shoes Levois - Gestión de Productos</title>
+    <style>
+        /* Estilos generales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        /* Encabezado */
+        header {
+            background: linear-gradient(135deg, #ffffff 0%, #1a1a2e 100%);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo {
+            height: 60px;
+            margin-right: 15px;
+        }
+        
+        .logo-text {
+            font-size: 28px;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+        
+        .logo-text span {
+            font-weight: 600;
+            color: #e67e22;
+        }
+        
+        /* Navegación */
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+        
+        nav ul li a:hover {
+            color: #e67e22;
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Banner principal */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-1.2.1&auto=format&fit=crop&w=1500&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            padding: 0 20px;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #e67e22;
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .btn:hover {
+            background-color: #d35400;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-secondary {
+            background-color: #6c757d;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+        
+        .btn-danger {
+            background-color: #dc3545;
+        }
+        
+        .btn-danger:hover {
+            background-color: #c82333;
+        }
+        
+        .btn-success {
+            background-color: #28a745;
+        }
+        
+        .btn-success:hover {
+            background-color: #218838;
+        }
+        
+        /* Secciones */
+        .section {
+            padding: 60px 0;
+            background-color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #2c3e50;
+            font-size: 32px;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: #e67e22;
+            margin: 15px auto;
+        }
+        
+        /* Formulario */
+        .form-container {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 40px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .form-group input, 
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        /* Barra de búsqueda */
+        .search-container {
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .search-box {
+            display: flex;
+            flex: 1;
+            max-width: 400px;
+        }
+        
+        .search-box input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px 0 0 4px;
+            font-size: 16px;
+        }
+        
+        .search-box button {
+            background-color: #e67e22;
+            color: white;
+            border: none;
+            padding: 0 20px;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+        }
+        
+        /* Productos destacados */
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .product {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+        
+        .product:hover {
+            transform: translateY(-10px);
+        }
+        
+        .product-img {
+            height: 200px;
+            background-color: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%);
+            overflow: hidden;
+        }
+        
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .product-img-placeholder {
+            font-size: 20px;
+            color: #888;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .product-info {
+            padding: 20px;
+        }
+        
+        .product-title {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        
+        .product-price {
+            font-size: 20px;
+            font-weight: bold;
+            color: #e67e22;
+            margin-bottom: 5px;
+        }
+        
+        .product-stock {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+        
+        .product-details {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .product-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+        }
+        
+        /* Modal de detalles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+        }
+        
+        .modal-title {
+            font-size: 24px;
+            color: #2c3e50;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+        }
+        
+        .modal-body {
+            margin-bottom: 20px;
+        }
+        
+        .detail-row {
+            display: flex;
+            margin-bottom: 15px;
+        }
+        
+        .detail-label {
+            font-weight: 600;
+            width: 120px;
+            color: #2c3e50;
+        }
+        
+        .detail-value {
+            flex: 1;
+            color: #555;
+        }
+        
+        /* Modal de pago */
+        .payment-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .payment-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 500px;
+        }
+        
+        .payment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+        }
+        
+        .payment-title {
+            font-size: 24px;
+            color: #2c3e50;
+        }
+        
+        .payment-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        
+        /* Ticket de compra */
+        .ticket {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+            margin: 20px auto;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .ticket-header {
+            text-align: center;
+            margin-bottom: 15px;
+            border-bottom: 2px dashed #333;
+            padding-bottom: 10px;
+        }
+        
+        .ticket-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .ticket-total {
+            border-top: 1px solid #333;
+            padding-top: 10px;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        
+        /* Mensajes */
+        .message {
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        .message-success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .message-error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        /* Pie de página */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-section h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: #e67e22;
+        }
+        
+        .footer-section p, .footer-section a {
+            color: #ccc;
+            margin-bottom: 10px;
+            display: block;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section a:hover {
+            color: #e67e22;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 14px;
+            color: #ccc;
+        }
+        
+        .logo {
+            height: 100px;
+            width: 80px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .search-container {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .search-box {
+                max-width: 100%;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 10px;}
+            }
+            
+            .payment-actions {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .payment-actions button {
+                width: 100%;
+            }
+        
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            .ticket, .ticket * {
+                visibility: visible;
+            }
+            .ticket {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-container">
+                    <img src="zapatos.png" alt="The Shoes Levois" class="logo">
+                    <div class="logo-text"><span>The Shoes Levois</span></div>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="login-alt.html">Iniciar Sesión</a></li>
+                        <li><a href="registro.html">Registro</a></li>
+                         <li><a href="panel.html">Historial de Compras</a></li>
+                        <li><a href="#formulario">Agregar Producto</a></li>
+                        <li><a href="#coleccion">Colección</a></li>
+                        <li><a href="#">Contacto</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Gestión de Productos</h1>
+            <p>Administra el inventario de calzado de The Shoes Levois</p>
+        </div>
+    </section>
+
+    <section id="formulario" class="section">
+        <div class="container">
+            <h2 class="section-title">Agregar/Editar Producto</h2>
+            
+            <div id="message" class="message"></div>
+            
+            <div class="form-container">
+                <form id="productForm">
+                    <input type="hidden" id="productId">
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nombre">Nombre</label>
+                            <input type="text" id="nombre" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="marca">Marca</label>
+                            <input type="text" id="marca" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="modelo">Modelo</label>
+                            <input type="text" id="modelo" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="material">Material</label>
+                            <input type="text" id="material" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="talla">Talla</label>
+                            <select id="talla" required>
+                                <option value="">Selecciona una talla</option>
+                                <option value="35">35</option>
+                                <option value="36">36</option>
+                                <option value="37">37</option>
+                                <option value="38">38</option>
+                                <option value="39">39</option>
+                                <option value="40">40</option>
+                                <option value="41">41</option>
+                                <option value="42">42</option>
+                                <option value="43">43</option>
+                                <option value="44">44</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="color">Color</label>
+                            <input type="text" id="color" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="precio">Precio ($)</label>
+                            <input type="number" id="precio" min="0" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="stock">Stock</label>
+                            <input type="number" id="stock" min="0" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="imagen">URL de la Imagen</label>
+                        <input type="text" id="imagen" placeholder="https://ejemplo.com/imagen.jpg">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="descripcion">Descripción</label>
+                        <textarea id="descripcion" rows="3"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <button type="submit" class="btn" id="submitBtn">Agregar Producto</button>
+                        <button type="button" class="btn btn-secondary" id="cancelBtn" style="display: none;">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+    <section id="coleccion" class="section" style="background-color: #f8f9fa;">
+        <div class="container">
+            <h2 class="section-title">Colección de Productos</h2>
+            
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Buscar producto por nombre...">
+                    <button type="button" id="searchBtn">Buscar</button>
+                </div>
+                <button type="button" class="btn" id="clearSearch">Mostrar Todos</button>
+            </div>
+            
+            <div class="products" id="productsContainer">
+                <!-- Los productos se cargarán aquí dinámicamente -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal para detalles del producto -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Detalles del Producto</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Los detalles del producto se cargarán aquí -->
+            </div>
+            <div class="payment-actions">
+                <button class="btn btn-success" id="payButton">Pagar Producto</button>
+                <button class="btn btn-secondary" id="closeDetails">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para pago -->
+    <div class="payment-modal" id="paymentModal">
+        <div class="payment-content">
+            <div class="payment-header">
+                <h3 class="payment-title">Procesar Pago</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body" id="paymentBody">
+                <!-- Los detalles del pago se cargarán aquí -->
+            </div>
+            <div class="payment-actions">
+                <button class="btn btn-success" id="confirmPayment">Confirmar Pago</button>
+                <button class="btn btn-secondary" id="cancelPayment">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ticket de compra -->
+    <div class="ticket" id="ticket" style="display: none;">
+        <div class="ticket-header">
+            <h3>The Shoes Levois</h3>
+            <p>Ticket de Compra</p>
+            <p id="ticketDate"></p>
+        </div>
+        <div id="ticketContent">
+            <!-- El contenido del ticket se cargará aquí -->
+        </div>
+        <div class="ticket-total">
+            <p>Total: <span id="ticketTotal"></span></p>
+        </div>
+        <div style="text-align: center; margin-top: 15px;">
+            <p>¡Gracias por su compra!</p>
+            <button class="btn" id="printTicket">Imprimir Ticket</button>
+            <button class="btn btn-secondary" id="closeTicket">Cerrar</button>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Sobre Nosotros</h3>
+                    <p>The Shoes Levois ofrece la mejor selección de calzado elegante y casual para todos los gustos y ocasiones.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Enlaces Rápidos</h3>
+                    <a href="#">Inicio</a>
+                    <a href="#formulario">Agregar Producto</a>
+                    <a href="#coleccion">Colección</a>
+                    <a href="#">Ofertas</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <p>Email: theshoeslevois.@gmail.com</p>
+                    <p>Teléfono: +52 733 191 3844</p>
+                    <p>Dirección: Calle de la Moda, 123</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 The Shoes Levois. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cambio: Reemplazar MongoDB Stitch por una API local -->
+    <script>
+        // URL base de la API local
+        const API_BASE_URL = window.location.origin + '/api';
+        
+        let productos = [];
+        let nextId = 1;
+        let editingProductId = null;
+        let currentProductForPayment = null;
+
+        // Elementos del DOM
+        const productForm = document.getElementById('productForm');
+        const productsContainer = document.getElementById('productsContainer');
+        const searchInput = document.getElementById('searchInput');
+        const searchBtn = document.getElementById('searchBtn');
+        const clearSearch = document.getElementById('clearSearch');
+        const messageDiv = document.getElementById('message');
+        const submitBtn = document.getElementById('submitBtn');
+        const cancelBtn = document.getElementById('cancelBtn');
+        const productModal = document.getElementById('productModal');
+        const modalBody = document.getElementById('modalBody');
+        const closeModal = document.querySelectorAll('.close-modal');
+        const payButton = document.getElementById('payButton');
+        const closeDetails = document.getElementById('closeDetails');
+        const paymentModal = document.getElementById('paymentModal');
+        const paymentBody = document.getElementById('paymentBody');
+        const confirmPayment = document.getElementById('confirmPayment');
+        const cancelPayment = document.getElementById('cancelPayment');
+        const ticket = document.getElementById('ticket');
+        const ticketContent = document.getElementById('ticketContent');
+        const ticketTotal = document.getElementById('ticketTotal');
+        const ticketDate = document.getElementById('ticketDate');
+        const printTicket = document.getElementById('printTicket');
+        const closeTicket = document.getElementById('closeTicket');
+
+        // Función para realizar peticiones a la API
+        async function apiRequest(endpoint, options = {}) {
+            try {
+                const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+                    headers: {
+                        'Content-Type': 'application/json',
+                        ...options.headers
+                    },
+                    ...options
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`Error HTTP: ${response.status}`);
+                }
+                
+                return await response.json();
+            } catch (error) {
+                console.error('Error en la petición API:', error);
+                throw error;
+            }
+        }
+
+        // Función para cargar productos desde la API local
+        async function loadProducts() {
+            try {
+                const data = await apiRequest('/productos');
+                productos = data;
+                renderProducts();
+            } catch (error) {
+                console.error('Error al cargar productos:', error);
+                showMessage('Error al cargar productos desde la base de datos', 'error');
+                
+                // Si no hay conexión a la API, usar datos locales
+                if (localStorage.getItem('productos')) {
+                    productos = JSON.parse(localStorage.getItem('productos'));
+                    renderProducts();
+                    showMessage('Usando datos locales (sin conexión a la base de datos)', 'error');
+                }
+            }
+        }
+
+        // Función para guardar un producto en la API local
+        async function saveProduct(product) {
+            try {
+                if (product._id) {
+                    // Actualizar producto existente
+                    await apiRequest(`/productos/${product._id}`, {
+                        method: 'PUT',
+                        body: JSON.stringify(product)
+                    });
+                } else {
+                    // Insertar nuevo producto
+                    await apiRequest('/productos', {
+                        method: 'POST',
+                        body: JSON.stringify(product)
+                    });
+                }
+                return true;
+            } catch (error) {
+                console.error('Error al guardar producto:', error);
+                
+                // Guardar localmente si no hay conexión
+                if (product._id) {
+                    const index = productos.findIndex(p => p._id === product._id);
+                    if (index !== -1) {
+                        productos[index] = product;
+                    }
+                } else {
+                    product._id = Date.now().toString();
+                    productos.push(product);
+                }
+                
+                localStorage.setItem('productos', JSON.stringify(productos));
+                return true;
+            }
+        }
+
+        // Función para eliminar un producto de la API local
+        async function deleteProductFromDB(id) {
+            try {
+                await apiRequest(`/productos/${id}`, {
+                    method: 'DELETE'
+                });
+                return true;
+            } catch (error) {
+                console.error('Error al eliminar producto:', error);
+                
+                // Eliminar localmente si no hay conexión
+                productos = productos.filter(p => p._id !== id);
+                localStorage.setItem('productos', JSON.stringify(productos));
+                return true;
+            }
+        }
+
+        // Función para actualizar el stock en la API local
+        async function updateProductStock(id, newStock) {
+            try {
+                await apiRequest(`/productos/${id}/stock`, {
+                    method: 'PUT',
+                    body: JSON.stringify({ stock: newStock })
+                });
+                return true;
+            } catch (error) {
+                console.error('Error al actualizar stock:', error);
+                
+                // Actualizar localmente si no hay conexión
+                const product = productos.find(p => p._id === id);
+                if (product) {
+                    product.stock = newStock;
+                    localStorage.setItem('productos', JSON.stringify(productos));
+                }
+                return true;
+            }
+        }
+
+        // Función para mostrar mensajes
+        function showMessage(text, type) {
+            messageDiv.textContent = text;
+            messageDiv.className = 'message';
+            messageDiv.classList.add(type === 'success' ? 'message-success' : 'message-error');
+            messageDiv.style.display = 'block';
+            
+            setTimeout(() => {
+                messageDiv.style.display = 'none';
+            }, 5000);
+        }
+        
+        // Función para formatear precio
+        function formatPrice(price) {
+            return `$${parseFloat(price).toFixed(2)}`;
+        }
+        
+        // Función para renderizar productos
+        function renderProducts(productsToRender = productos) {
+            productsContainer.innerHTML = '';
+            
+            if (productsToRender.length === 0) {
+                productsContainer.innerHTML = '<p style="text-align: center; grid-column: 1 / -1; padding: 40px;">No se encontraron productos.</p>';
+                return;
+            }
+            
+            productsToRender.forEach(product => {
+                const productElement = document.createElement('div');
+                productElement.className = 'product';
+                productElement.setAttribute('data-id', product._id);
+                
+                // Usar imagen si está disponible, de lo contrario usar placeholder
+                const imageHTML = product.imagen 
+                    ? `<img src="${product.imagen}" alt="${product.nombre}" onerror="this.parentElement.innerHTML='<div class=\\'product-img-placeholder\\'>Imagen no disponible</div>'">`
+                    : `<div class="product-img-placeholder">${product.nombre}</div>`;
+                
+                productElement.innerHTML = `
+                    <div class="product-img">
+                        ${imageHTML}
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">${product.nombre}</h3>
+                        <p class="product-price">${formatPrice(product.precio)}</p>
+                        <p class="product-stock"><strong>Stock:</strong> ${product.stock} unidades</p>
+                        <p class="product-details"><strong>Marca:</strong> ${product.marca}</p>
+                        <p class="product-details"><strong>Modelo:</strong> ${product.modelo}</p>
+                        <p class="product-details"><strong>Talla:</strong> ${product.talla}</p>
+                        <div class="product-actions">
+                            <button class="btn btn-secondary edit-btn">Editar</button>
+                            <button class="btn btn-danger delete-btn">Eliminar</button>
+                        </div>
+                    </div>
+                `;
+                
+                productsContainer.appendChild(productElement);
+                
+                // Agregar evento de doble clic para mostrar detalles y opción de pago
+                productElement.addEventListener('dblclick', () => {
+                    currentProductForPayment = product;
+                    showProductDetails(product);
+                });
+                
+                // Agregar eventos a los botones
+                const editBtn = productElement.querySelector('.edit-btn');
+                const deleteBtn = productElement.querySelector('.delete-btn');
+                
+                editBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    editProduct(product._id);
+                });
+                
+                deleteBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    deleteProduct(product._id);
+                });
+            });
+        }
+        
+        // Función para mostrar detalles del producto en modal
+        function showProductDetails(product) {
+            modalBody.innerHTML = `
+                <div class="detail-row">
+                    <div class="detail-label">ID:</div>
+                    <div class="detail-value">${product._id}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Nombre:</div>
+                    <div class="detail-value">${product.nombre}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Marca:</div>
+                    <div class="detail-value">${product.marca}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Modelo:</div>
+                    <div class="detail-value">${product.modelo}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Material:</div>
+                    <div class="detail-value">${product.material}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Talla:</div>
+                    <div class="detail-value">${product.talla}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Color:</div>
+                    <div class="detail-value">${product.color}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Precio:</div>
+                    <div class="detail-value">${formatPrice(product.precio)}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Stock:</div>
+                    <div class="detail-value">${product.stock} unidades</div>
+                </div>
+                ${product.descripcion ? `
+                <div class="detail-row">
+                    <div class="detail-label">Descripción:</div>
+                    <div class="detail-value">${product.descripcion}</div>
+                </div>
+                ` : ''}
+            `;
+            
+            productModal.style.display = 'flex';
+        }
+        
+        // Función para mostrar modal de pago
+        function showPaymentModal(product) {
+            paymentBody.innerHTML = `
+                <div class="detail-row">
+                    <div class="detail-label">Producto:</div>
+                    <div class="detail-value">${product.nombre}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Marca/Modelo:</div>
+                    <div class="detail-value">${product.marca} ${product.modelo}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Talla/Color:</div>
+                    <div class="detail-value">${product.talla} / ${product.color}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Precio:</div>
+                    <div class="detail-value">${formatPrice(product.precio)}</div>
+                </div>
+                <div class="form-group" style="margin-top: 20px;">
+                    <label for="paymentMethod">Método de Pago</label>
+                    <select id="paymentMethod" class="form-control">
+                        <option value="tarjeta">Tarjeta de Crédito/Débito</option>
+                        <option value="efectivo">Efectivo</option>
+                        <option value="transferencia">Transferencia Bancaria</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="customerName">Nombre del Cliente</label>
+                    <input type="text" id="customerName" class="form-control" placeholder="Ingrese el nombre del cliente">
+                </div>
+            `;
+            
+            paymentModal.style.display = 'flex';
+            productModal.style.display = 'none';
+        }
+        
+        // Función para generar ticket de compra
+        function generateTicket(product, customerName, paymentMethod) {
+            const now = new Date();
+            ticketDate.textContent = now.toLocaleDateString() + ' ' + now.toLocaleTimeString();
+            ticketTotal.textContent = formatPrice(product.precio);
+            
+            ticketContent.innerHTML = `
+                <div class="ticket-item">
+                    <span>Producto:</span>
+                    <span>${product.nombre}</span>
+                </div>
+                <div class="ticket-item">
+                    <span>Marca/Modelo:</span>
+                    <span>${product.marca} ${product.modelo}</span>
+                </div>
+                <div class="ticket-item">
+                    <span>Talla/Color:</span>
+                    <span>${product.talla} / ${product.color}</span>
+                </div>
+                <div class="ticket-item">
+                    <span>Método de Pago:</span>
+                    <span>${getPaymentMethodName(paymentMethod)}</span>
+                </div>
+                <div class="ticket-item">
+                    <span>Cliente:</span>
+                    <span>${customerName}</span>
+                </div>
+                <div class="ticket-item">
+                    <span>Fecha:</span>
+                    <span>${now.toLocaleDateString()}</span>
+                </div>
+                <div class="ticket-item">
+                    <span>Hora:</span>
+                    <span>${now.toLocaleTimeString()}</span>
+                </div>
+            `;
+            // Guardar historial en MongoDB
+            fetch(window.location.origin + '/api/historial',  {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+            clienteId: customerName, // si usas cliente logueado, aquí va cliente._id
+            nombreProducto: product.nombre,
+            precio: product.precio
+        })
+        });
+
+            ticket.style.display = 'block';
+            paymentModal.style.display = 'none';
+            
+            // Reducir el stock del producto
+            const productIndex = productos.findIndex(p => p._id === product._id);
+            if (productIndex !== -1 && productos[productIndex].stock > 0) {
+                productos[productIndex].stock--;
+                updateProductStock(product._id, productos[productIndex].stock);
+                renderProducts();
+            }
+        }
+        
+        // Función para obtener nombre del método de pago
+        function getPaymentMethodName(method) {
+            switch(method) {
+                case 'tarjeta': return 'Tarjeta de Crédito/Débito';
+                case 'efectivo': return 'Efectivo';
+                case 'transferencia': return 'Transferencia Bancaria';
+                default: return method;
+            }
+        }
+        
+        // Función para agregar o actualizar producto
+        async function handleFormSubmit(e) {
+            e.preventDefault();
+            
+            const nombre = document.getElementById('nombre').value;
+            const marca = document.getElementById('marca').value;
+            const modelo = document.getElementById('modelo').value;
+            const material = document.getElementById('material').value;
+            const talla = document.getElementById('talla').value;
+            const color = document.getElementById('color').value;
+            const precio = parseFloat(document.getElementById('precio').value);
+            const stock = parseInt(document.getElementById('stock').value);
+            const imagen = document.getElementById('imagen').value;
+            const descripcion = document.getElementById('descripcion').value;
+            
+            // Validaciones
+            if (precio < 0) {
+                showMessage('El precio no puede ser negativo', 'error');
+                return;
+            }
+            
+            if (stock < 0) {
+                showMessage('El stock no puede ser negativo', 'error');
+                return;
+            }
+            
+            const productData = {
+                nombre,
+                marca,
+                modelo,
+                material,
+                talla,
+                color,
+                precio,
+                stock,
+                imagen,
+                descripcion
+            };
+            
+            if (editingProductId) {
+                // Actualizar producto existente
+                productData._id = editingProductId;
+                const success = await saveProduct(productData);
+                
+                if (success) {
+                    showMessage('Producto actualizado correctamente', 'success');
+                    resetForm();
+                    loadProducts(); // Recargar productos desde la API
+                } else {
+                    showMessage('Error al actualizar el producto', 'error');
+                }
+            } else {
+                // Agregar nuevo producto
+                const success = await saveProduct(productData);
+                
+                if (success) {
+                    showMessage('Producto agregado correctamente', 'success');
+                    resetForm();
+                    loadProducts(); // Recargar productos desde la API
+                } else {
+                    showMessage('Error al agregar el producto', 'error');
+                }
+            }
+        }
+        
+        // Función para editar producto
+        function editProduct(id) {
+            const product = productos.find(p => p._id === id);
+            if (product) {
+                document.getElementById('productId').value = product._id;
+                document.getElementById('nombre').value = product.nombre;
+                document.getElementById('marca').value = product.marca;
+                document.getElementById('modelo').value = product.modelo;
+                document.getElementById('material').value = product.material;
+                document.getElementById('talla').value = product.talla;
+                document.getElementById('color').value = product.color;
+                document.getElementById('precio').value = product.precio;
+                document.getElementById('stock').value = product.stock;
+                document.getElementById('imagen').value = product.imagen || '';
+                document.getElementById('descripcion').value = product.descripcion || '';
+                
+                editingProductId = product._id;
+                submitBtn.textContent = 'Actualizar Producto';
+                cancelBtn.style.display = 'inline-block';
+                
+                // Desplazar hacia el formulario
+                document.getElementById('formulario').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+        
+        // Función para eliminar producto
+        async function deleteProduct(id) {
+            if (confirm('¿Estás seguro de que deseas eliminar este producto?')) {
+                const success = await deleteProductFromDB(id);
+                
+                if (success) {
+                    showMessage('Producto eliminado correctamente', 'success');
+                    loadProducts(); // Recargar productos desde la API
+                } else {
+                    showMessage('Error al eliminar el producto', 'error');
+                }
+            }
+        }
+        
+        // Función para buscar productos
+        function searchProducts() {
+            const searchTerm = searchInput.value.toLowerCase().trim();
+            
+            if (searchTerm === '') {
+                renderProducts();
+                return;
+            }
+            
+            const filteredProducts = productos.filter(product => 
+                product.nombre.toLowerCase().includes(searchTerm) ||
+                product.marca.toLowerCase().includes(searchTerm) ||
+                product.modelo.toLowerCase().includes(searchTerm)
+            );
+            
+            renderProducts(filteredProducts);
+        }
+        
+        // Función para resetear el formulario
+        function resetForm() {
+            productForm.reset();
+            editingProductId = null;
+            submitBtn.textContent = 'Agregar Producto';
+            cancelBtn.style.display = 'none';
+        }
+        
+        // Event Listeners
+        productForm.addEventListener('submit', handleFormSubmit);
+        
+        searchBtn.addEventListener('click', searchProducts);
+        
+        searchInput.addEventListener('keyup', (e) => {
+            if (e.key === 'Enter') {
+                searchProducts();
+            }
+        });
+        
+        clearSearch.addEventListener('click', () => {
+            searchInput.value = '';
+            renderProducts();
+        });
+        
+        cancelBtn.addEventListener('click', resetForm);
+        
+        // Cerrar modales
+        closeModal.forEach(button => {
+            button.addEventListener('click', () => {
+                productModal.style.display = 'none';
+                paymentModal.style.display = 'none';
+            });
+        });
+        
+        // Cerrar modales al hacer clic fuera del contenido
+        window.addEventListener('click', (e) => {
+            if (e.target === productModal) {
+                productModal.style.display = 'none';
+            }
+            if (e.target === paymentModal) {
+                paymentModal.style.display = 'none';
+            }
+        });
+        
+        // Botón de pago en modal de detalles
+        payButton.addEventListener('click', () => {
+            if (currentProductForPayment) {
+                if (currentProductForPayment.stock > 0) {
+                    showPaymentModal(currentProductForPayment);
+                } else {
+                    alert('Lo sentimos, este producto está agotado.');
+                }
+            }
+        });
+        
+        // Cerrar detalles
+        closeDetails.addEventListener('click', () => {
+            productModal.style.display = 'none';
+        });
+        
+        // Confirmar pago
+        confirmPayment.addEventListener('click', () => {
+            const customerName = document.getElementById('customerName').value;
+            const paymentMethod = document.getElementById('paymentMethod').value;
+            
+            if (!customerName.trim()) {
+                alert('Por favor, ingrese el nombre del cliente.');
+                return;
+            }
+            
+            if (currentProductForPayment) {
+                generateTicket(currentProductForPayment, customerName, paymentMethod);
+            }
+        });
+        
+        // Cancelar pago
+        cancelPayment.addEventListener('click', () => {
+            paymentModal.style.display = 'none';
+            productModal.style.display = 'flex';
+        });
+        
+        // Imprimir ticket
+        printTicket.addEventListener('click', () => {
+            window.print();
+        });
+        
+        // Cerrar ticket
+        closeTicket.addEventListener('click', () => {
+            ticket.style.display = 'none';
+        });
+        
+        // Inicializar la aplicación
+        document.addEventListener('DOMContentLoaded', () => {
+            loadProducts();
+        });
+    </script>
+    
+</body>
+</html>

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Iniciar Sesión - The Shoes Levois</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .login-container {
+            width: 100%;
+            max-width: 400px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        
+        .login-header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .login-header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+        
+        .login-header h1 span {
+            color: #e67e22;
+            font-weight: 600;
+        }
+        
+        .login-header p {
+            opacity: 0.8;
+            font-size: 14px;
+        }
+        
+        .login-form {
+            padding: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #e67e22;
+            box-shadow: 0 0 0 3px rgba(230, 126, 34, 0.1);
+        }
+        
+        .form-group input::placeholder {
+            color: #999;
+        }
+        
+        .btn-login {
+            background: linear-gradient(to right, #e67e22, #d35400);
+            color: white;
+            border: none;
+            padding: 14px;
+            width: 100%;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(230, 126, 34, 0.3);
+        }
+        
+        .btn-login:active {
+            transform: translateY(0);
+        }
+        
+        .message {
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 14px;
+            display: none;
+        }
+        
+        .error {
+            background-color: #fee;
+            color: #c00;
+            border: 1px solid #fcc;
+        }
+        
+        .success {
+            background-color: #efe;
+            color: #090;
+            border: 1px solid #cfc;
+        }
+        
+        .login-footer {
+            text-align: center;
+            padding: 20px;
+            border-top: 1px solid #eee;
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .login-footer a {
+            color: #e67e22;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .login-footer a:hover {
+            text-decoration: underline;
+        }
+        
+        .login-options {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+        
+        .remember-me {
+            display: flex;
+            align-items: center;
+        }
+        
+        .remember-me input {
+            margin-right: 5px;
+        }
+        
+        .forgot-password {
+            color: #e67e22;
+            text-decoration: none;
+        }
+        
+        .forgot-password:hover {
+            text-decoration: underline;
+        }
+        
+        /* Responsive */
+        @media (max-width: 480px) {
+            .login-container {
+                border-radius: 10px;
+            }
+            
+            .login-header {
+                padding: 20px;
+            }
+            
+            .login-form {
+                padding: 20px;
+            }
+            
+            .login-header h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-header">
+            <h1><span>The Shoes</span> Levois</h1>
+            <p>Inicia sesión con tus datos de contacto</p>
+        </div>
+        
+        <div class="login-form">
+            <div id="message" class="message"></div>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="telefono">Número de Teléfono</label>
+                    <input type="tel" id="telefono" placeholder="Ej: 7331234567" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="direccion">Dirección</label>
+                    <input type="text" id="direccion" placeholder="Ej: Calle Principal #123" required>
+                </div>
+                
+                <div class="login-options">
+                    <label class="remember-me">
+                        <input type="checkbox" id="rememberMe">
+                        <span>Recordarme</span>
+                    </label>
+                    <a href="registro.html" class="forgot-password">¿No tienes cuenta? Regístrate</a>
+                </div>
+                
+                <button type="submit" class="btn-login">Iniciar Sesión</button>
+            </form>
+        </div>
+        
+        <div class="login-footer">
+            <p>También puedes <a href="login.html">iniciar sesión con teléfono y código postal</a></p>
+            <p>© 2025 The Shoes Levois. Todos los derechos reservados.</p>
+        </div>
+    </div>
+
+   <script>
+    const API_URL = window.location.origin + '/api/clientes/login-alt';
+    
+    // Elementos del DOM
+    const loginForm = document.getElementById('loginForm');
+    const messageDiv = document.getElementById('message');
+    const telefonoInput = document.getElementById('telefono');
+    const direccionInput = document.getElementById('direccion');
+    const rememberMe = document.getElementById('rememberMe');
+    
+    // Cargar credenciales guardadas si existen
+    window.addEventListener('DOMContentLoaded', () => {
+        const savedTelefono = localStorage.getItem('savedTelefono');
+        const savedDireccion = localStorage.getItem('savedDireccion');
+        
+        if (savedTelefono && savedDireccion) {
+            telefonoInput.value = savedTelefono;
+            direccionInput.value = savedDireccion;
+            rememberMe.checked = true;
+        }
+    });
+    
+    // Mostrar mensaje
+    function mostrarMensaje(texto, tipo) {
+        messageDiv.textContent = texto;
+        messageDiv.className = 'message ' + tipo;
+        messageDiv.style.display = 'block';
+        
+        setTimeout(() => {
+            messageDiv.style.display = 'none';
+        }, 5000);
+    }
+    
+    // Manejar envío del formulario (SIN formateo de teléfono)
+    loginForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const telefono = telefonoInput.value;
+        const direccion = direccionInput.value.trim();
+        
+        // Validaciones básicas
+        if (!telefono || telefono.replace(/\D/g, '').length < 10) {
+            mostrarMensaje('El teléfono debe tener al menos 10 dígitos', 'error');
+            return;
+        }
+        
+        if (!direccion || direccion.length < 5) {
+            mostrarMensaje('La dirección debe tener al menos 5 caracteres', 'error');
+            return;
+        }
+        
+        // Guardar credenciales si "Recordarme" está marcado
+        if (rememberMe.checked) {
+            localStorage.setItem('savedTelefono', telefono);
+            localStorage.setItem('savedDireccion', direccion);
+        } else {
+            localStorage.removeItem('savedTelefono');
+            localStorage.removeItem('savedDireccion');
+        }
+        
+        try {
+            mostrarMensaje('Iniciando sesión...', 'success');
+            
+            const response = await fetch(API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ telefono, direccion })
+            });
+            
+            const data = await response.json();
+            
+            if (response.ok) {
+                localStorage.setItem('cliente', JSON.stringify(data));
+                mostrarMensaje('¡Inicio de sesión exitoso! Redirigiendo...', 'success');
+                
+                setTimeout(() => {
+                    window.location.href = 'panel.html';
+                }, 1000);
+                
+            } else {
+                mostrarMensaje(data.error || 'Teléfono o dirección incorrectos', 'error');
+            }
+            
+        } catch (error) {
+            console.error('Error:', error);
+            mostrarMensaje('Error de conexión con el servidor', 'error');
+        }
+    });
+</script>
+</body>
+</html>
