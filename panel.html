@@ -55,10 +55,10 @@
 </div>
 
 <script>
-    // ⛔ EVITA LA PÁGINA EN BLANCO
-window.location.href = "login-alt.html";
-    const cliente = JSON.parse(localStorage.getItem("cliente"));
-
+const cliente = JSON.parse(localStorage.getItem("cliente"));
+if (!cliente) {
+    throw new Error("No hay cliente logueado");
+}
     // Mostrar datos del cliente
     document.getElementById("clienteInfo").innerHTML =
         `<b>Nombre:</b> ${cliente.nombre} ${cliente.apellidos}<br>

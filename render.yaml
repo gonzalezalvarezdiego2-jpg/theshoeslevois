@@ -2,6 +2,7 @@ services:
   - type: web
     name: theshoeslevois
     env: node
+    region: oregon  # O la región más cercana a ti
     buildCommand: npm install
     startCommand: node server.js
     envVars:
@@ -9,4 +10,11 @@ services:
         value: production
       - key: PORT
         value: 3000
+      - key: MONGODB_URI
+        sync: false  # Lo configurarás manualmente
     healthCheckPath: /api
+    healthCheckTimeout: 30
+    plan: free
+    autoDeploy: true
+    branch: main
+    rootDir: .
